@@ -1,0 +1,27 @@
+export const BRAND_CONFIG = {
+  name: 'Maison Cake',
+  tagline: 'Every Cake Tells a Sweet Story.',
+  bengaliSubtitle: 'আপনার প্রতিটি বিশেষ মুহূর্তকে করে তুলুন আরও মিষ্টি।',
+  announcementText: 'Handcrafted with Love | Fresh Cakes Made for Your Special Moments',
+  currencySymbol: '৳',
+  currencyCode: 'BDT',
+  country: 'Bangladesh',
+  delivery: {
+    insideDhaka: 120,
+    outsideDhaka: 220,
+    freeThreshold: 3500,
+    defaultCharge: 120,
+  },
+  contactPlaceholders: {
+    phone: '+880 1700-000000',
+    whatsapp: '+880 1700-000000',
+    email: 'hello@maisoncake.com',
+    address: 'Atelier & Tasting Studio, Banani, Dhaka, Bangladesh',
+    hours: 'Daily: 10:00 AM – 9:00 PM',
+    instagramHandle: '@maisoncake.bd',
+    instagramUrl: 'https://instagram.com',
+    facebookUrl: 'https://facebook.com',
+  },
+  paymentLabels: ['Cash on Delivery', 'bKash', 'Nagad'] as const,
+  copyrightText: `© ${new Date().getFullYear()} Maison Cake. All rights reserved.`,
+} as const;

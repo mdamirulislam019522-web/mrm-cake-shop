@@ -1,0 +1,6 @@
+{
+  "name": "Maison Cake",
+  "description": "Luxury artisanal patisserie and handcrafted cake boutique in Bangladesh. Every cake tells a sweet story.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

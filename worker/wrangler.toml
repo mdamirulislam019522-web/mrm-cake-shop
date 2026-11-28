@@ -1,0 +1,48 @@
+name = "maison-cake-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local / Development Environment Defaults
+# Replace placeholder database_id and Cloudinary values before running remote migrations or deploying.
+[vars]
+ENVIRONMENT = "development"
+ALLOWED_ORIGIN = "http://localhost:3000"
+SESSION_TTL_SECONDS = "28800"
+CLOUDINARY_CLOUD_NAME = "REPLACE_WITH_YOUR_CLOUDINARY_CLOUD_NAME"
+CLOUDINARY_API_KEY = "REPLACE_WITH_YOUR_CLOUDINARY_API_KEY"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "maison-cake-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Production Environment
+[env.production]
+name = "maison-cake-api-prod"
+
+# Optional Custom Route (recommended for first-party HttpOnly cookie sessions):
+# routes = [
+#   { pattern = "yourdomain.com/api/*", zone_name = "yourdomain.com" },
+#   { pattern = "www.yourdomain.com/api/*", zone_name = "yourdomain.com" }
+# ]
+
+[env.production.vars]
+ENVIRONMENT = "production"
+# Comma-separated exact origins allowed for CORS & CSRF Origin checks (never use *):
+ALLOWED_ORIGIN = "https://REPLACE_WITH_YOUR_FRONTEND_DOMAIN"
+SESSION_TTL_SECONDS = "28800"
+CLOUDINARY_CLOUD_NAME = "REPLACE_WITH_YOUR_CLOUDINARY_CLOUD_NAME"
+CLOUDINARY_API_KEY = "REPLACE_WITH_YOUR_CLOUDINARY_API_KEY"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "maison-cake-db-prod"
+database_id = "REPLACE_WITH_YOUR_PROD_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Required Cloudflare Worker Secrets (set via `wrangler secret put`, NEVER store in this file):
+# - SESSION_SIGNING_SECRET : Minimum 32-byte random hex/base64 secret for HMAC token hashing
+# - ADMIN_SETUP_SECRET     : Minimum 32-char one-time bootstrap secret for infrastructure owner
+# - CLOUDINARY_API_SECRET  : Cloudinary private API secret for server-side upload signing & asset deletion
